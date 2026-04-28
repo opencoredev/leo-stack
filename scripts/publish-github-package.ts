@@ -178,7 +178,7 @@ async function main() {
       registry: GITHUB_REGISTRY,
       access: "public",
     },
-    bundledDependencies: Object.keys(dependencies),
+    bundledDependencies: Object.keys(dependencies).filter((name) => name !== "oxfmt"),
     dependencies,
   };
 
