@@ -14,6 +14,7 @@ import type {
   ProjectConfig,
   Runtime,
   ServerDeploy,
+  Theme,
   WebDeploy,
 } from "../types";
 import { isSilent } from "../utils/context";
@@ -34,6 +35,7 @@ import { getPackageManagerChoice } from "./package-manager";
 import { getPaymentsChoice } from "./payments";
 import { getRuntimeChoice } from "./runtime";
 import { getServerDeploymentChoice } from "./server-deploy";
+import { getThemeChoice } from "./theme";
 import { getDeploymentChoice } from "./web-deploy";
 
 type PromptGroupResults = {
@@ -51,6 +53,7 @@ type PromptGroupResults = {
   git: boolean;
   packageManager: PackageManager;
   install: boolean;
+  theme: Theme;
   webDeploy: WebDeploy;
   serverDeploy: ServerDeploy;
 };
@@ -80,6 +83,7 @@ export async function gatherConfig(
       git: flags.git ?? DEFAULT_CONFIG.git,
       packageManager: flags.packageManager ?? DEFAULT_CONFIG.packageManager,
       install: flags.install ?? DEFAULT_CONFIG.install,
+      theme: flags.theme ?? DEFAULT_CONFIG.theme,
       dbSetup: flags.dbSetup ?? DEFAULT_CONFIG.dbSetup,
       api: flags.api ?? DEFAULT_CONFIG.api,
       webDeploy: flags.webDeploy ?? DEFAULT_CONFIG.webDeploy,
@@ -142,6 +146,7 @@ export async function gatherConfig(
       git: () => getGitChoice(flags.git),
       packageManager: () => getPackageManagerChoice(flags.packageManager),
       install: () => getinstallChoice(flags.install),
+      theme: () => getThemeChoice(flags.theme),
     },
     {
       onCancel: () => {
@@ -168,6 +173,7 @@ export async function gatherConfig(
     git: result.git,
     packageManager: result.packageManager,
     install: result.install,
+    theme: result.theme,
     dbSetup: result.dbSetup,
     api: result.api,
     webDeploy: result.webDeploy,

@@ -22,6 +22,7 @@ const CORE_STACK_FLAGS = new Set([
   "api",
   "webDeploy",
   "serverDeploy",
+  "theme",
 ]);
 
 function validateYesFlagCombination(

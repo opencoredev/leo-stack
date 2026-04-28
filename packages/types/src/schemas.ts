@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { THEME_IDS } from "./themes";
+
 export const DatabaseSchema = z
   .enum(["none", "sqlite", "postgres", "mysql", "mongodb"])
   .describe("Database type");
@@ -33,6 +35,7 @@ export const FrontendSchema = z
 
 export const AddonsSchema = z
   .enum([
+    "portless",
     "pwa",
     "tauri",
     "electrobun",
@@ -101,6 +104,8 @@ export const DirectoryConflictSchema = z
 export const TemplateSchema = z
   .enum(["mern", "pern", "t3", "uniwind", "none"])
   .describe("Predefined project template");
+
+export const ThemeSchema = z.enum(THEME_IDS).describe("Theme preset");
 
 export const WxtTemplateSchema = z
   .enum(["vanilla", "vue", "react", "solid", "svelte"])
@@ -421,6 +426,7 @@ export const CreateInputSchema = z
     verbose: z.boolean().optional(),
     addonOptions: AddonOptionsSchema.optional(),
     dbSetupOptions: DbSetupOptionsSchema.optional(),
+    theme: ThemeSchema.optional(),
     database: DatabaseSchema.optional(),
     orm: ORMSchema.optional(),
     auth: AuthSchema.optional(),
@@ -471,6 +477,7 @@ export const ProjectConfigSchema = z.object({
   relativePath: z.string(),
   addonOptions: AddonOptionsSchema.optional(),
   dbSetupOptions: DbSetupOptionsSchema.optional(),
+  theme: ThemeSchema,
   database: DatabaseSchema,
   orm: ORMSchema,
   backend: BackendSchema,
@@ -495,6 +502,7 @@ export const BetterTStackConfigSchema = z.object({
   reproducibleCommand: z.string().optional().describe("Command to reproduce this project setup"),
   addonOptions: AddonOptionsSchema.optional(),
   dbSetupOptions: DbSetupOptionsSchema.optional(),
+  theme: ThemeSchema,
   database: DatabaseSchema,
   orm: ORMSchema,
   backend: BackendSchema,
@@ -542,6 +550,7 @@ export const FRONTEND_VALUES = FrontendSchema.options;
 export const ADDONS_VALUES = AddonsSchema.options;
 export const EXAMPLES_VALUES = ExamplesSchema.options;
 export const PACKAGE_MANAGER_VALUES = PackageManagerSchema.options;
+export const THEME_VALUES = ThemeSchema.options;
 export const DATABASE_SETUP_VALUES = DatabaseSetupSchema.options;
 export const API_VALUES = APISchema.options;
 export const AUTH_VALUES = AuthSchema.options;

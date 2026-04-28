@@ -78,6 +78,7 @@ function createEmptyResult(
       examples: [],
       auth: "none",
       payments: "none",
+      theme: "modern-minimal",
       git: false,
       packageManager: "npm",
       install: false,

@@ -20,6 +20,7 @@ export function writeBtsConfigToVfs(
     reproducibleCommand,
     addonOptions: projectConfig.addonOptions,
     dbSetupOptions: projectConfig.dbSetupOptions,
+    theme: projectConfig.theme,
     database: projectConfig.database,
     orm: projectConfig.orm,
     backend: projectConfig.backend,

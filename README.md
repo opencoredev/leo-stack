@@ -1,25 +1,19 @@
-# Better-T-Stack
+# Leo Stack
 
-A modern CLI tool for scaffolding end-to-end type-safe TypeScript projects with best practices and customizable configurations
+An opinionated Better-T-Stack fork for scaffolding type-safe TypeScript apps with local-first developer ergonomics, Portless dev URLs, and tweakcn-inspired themes.
 
 <br />
 <a href="https://vercel.com/oss">
   <img alt="Vercel OSS Program" src="https://vercel.com/oss/program-badge.svg" />
 </a>
 
-## Sponsors
-
-<p align="center">
-<img src="https://sponsors.amanv.dev/sponsors.png" alt="Sponsors">
-</p>
-
 ![demo](https://github.com/user-attachments/assets/12fd4d67-8494-462a-8124-76670798308a)
 
 ## Philosophy
 
-- Roll your own stack: you pick only the parts you need, nothing extra.
-- Minimal templates: bare-bones scaffolds with zero bloat.
-- Latest dependencies: always use current, stable versions by default.
+- Opinionated defaults: Turborepo, Portless, Better Auth, Drizzle, and a polished default theme are ready out of the box.
+- Local-first workflows: generated apps use stable named `.localhost` URLs through Portless instead of memorized port numbers.
+- Themeable from creation: choose from the built-in tweakcn preset set during scaffolding.
 - Free and open source: forever.
 
 ## Quick Start
@@ -44,12 +38,13 @@ npx create-better-t-stack@latest
 - Databases: SQLite, PostgreSQL, MySQL, MongoDB (or none)
 - ORMs: Drizzle, Prisma, Mongoose (or none)
 - Auth: Better Auth or Clerk (optional)
-- Addons: Turborepo, Nx, PWA, Tauri, Electrobun, Biome, Lefthook, Husky, Starlight, Fumadocs, Ultracite, Oxlint, MCP, OpenTUI, WXT, Skills
+- Addons: Portless, Turborepo, Nx, PWA, Tauri, Electrobun, Biome, Lefthook, Husky, Starlight, Fumadocs, Ultracite, Oxlint, MCP, OpenTUI, WXT, Skills
+- Themes: Built-in tweakcn presets, saved in `bts.jsonc` and applied to the generated shared UI package
 - Examples: Todo, AI
 - DB Setup: Turso, Neon, Supabase, Prisma PostgreSQL, MongoDB Atlas, Cloudflare D1, Docker
 - Web Deploy: Cloudflare Workers
 
-Type safety end-to-end, clean monorepo layout, and zero lock-in: you choose only what you need.
+Type safety end-to-end, clean monorepo layout, and opinionated defaults that still let you choose the pieces you need.
 
 ## Repository Structure
 
@@ -60,13 +55,13 @@ This repository is organized as a monorepo containing:
 
 ## Documentation
 
-Visit [better-t-stack.dev](https://better-t-stack.dev) for full documentation, guides, and examples. You can also use the visual Stack Builder at `https://better-t-stack.dev/new` to generate a command for your stack.
+This fork tracks Better-T-Stack’s architecture while adding Leo Stack defaults for local URLs and theme selection.
 
 ## Development
 
 ```bash
 # Clone the repository
-git clone https://github.com/AmanVarshney01/create-better-t-stack.git
+git clone <your-leo-stack-repo-url>
 
 # Install dependencies
 bun install
@@ -84,13 +79,3 @@ Please read the Contribution Guide first and open an issue before starting new f
 
 - Docs: [`./apps/web/content/docs/contributing.mdx`](./apps/web/content/docs/contributing.mdx)
 - Repo guide: [`./.github/CONTRIBUTING.md`](./.github/CONTRIBUTING.md)
-
-## Star History
-
-<a href="https://www.star-history.com/#AmanVarshney01/create-better-t-stack&Date">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=AmanVarshney01/create-better-t-stack&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=AmanVarshney01/create-better-t-stack&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=AmanVarshney01/create-better-t-stack&type=Date" />
- </picture>
-</a>

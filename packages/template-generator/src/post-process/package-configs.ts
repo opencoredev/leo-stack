@@ -39,6 +39,7 @@ export function processPackageConfigs(vfs: VirtualFileSystem, config: ProjectCon
   updateInfraPackageJson(vfs, config);
   updateDesktopPackageJson(vfs, config);
   renameDevScriptsForAlchemy(vfs, config);
+  applyPortless(vfs, config);
 
   if (config.backend === "convex") {
     updateConvexPackageJson(vfs, config);
@@ -46,6 +47,44 @@ export function processPackageConfigs(vfs: VirtualFileSystem, config: ProjectCon
     updateDbPackageJson(vfs, config);
     updateAuthPackageJson(vfs, config);
     updateApiPackageJson(vfs, config);
+  }
+}
+
+function getPortlessName(config: ProjectConfig, packagePath: string, packageName?: string) {
+  const baseName = config.projectName.replace(/^@/, "").replace(/[^a-zA-Z0-9.-]+/g, "-");
+  if (packagePath === "apps/web/package.json") return baseName;
+  if (packagePath === "apps/server/package.json") return `api.${baseName}`;
+  if (packagePath === "apps/native/package.json") return `native.${baseName}`;
+
+  const shortName = packageName?.split("/").pop() ?? "app";
+  return `${shortName}.${baseName}`.replace(/[^a-zA-Z0-9.-]+/g, "-");
+}
+
+function applyPortless(vfs: VirtualFileSystem, config: ProjectConfig): void {
+  if (!config.addons.includes("portless")) return;
+
+  const packagePaths = [
+    "apps/web/package.json",
+    "apps/server/package.json",
+    "apps/native/package.json",
+  ];
+
+  for (const packagePath of packagePaths) {
+    const pkgJson = vfs.readJson<PackageJson>(packagePath);
+    if (!pkgJson?.scripts?.dev) continue;
+
+    const currentDev = pkgJson.scripts.dev;
+    if (currentDev === "portless") continue;
+
+    pkgJson.scripts["dev:app"] = pkgJson.scripts["dev:app"] ?? currentDev;
+    pkgJson.scripts.dev = "portless";
+    pkgJson.portless = {
+      ...(typeof pkgJson.portless === "object" && pkgJson.portless ? pkgJson.portless : {}),
+      name: getPortlessName(config, packagePath, pkgJson.name),
+      script: "dev:app",
+    };
+
+    vfs.writeJson(packagePath, pkgJson);
   }
 }
 

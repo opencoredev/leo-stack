@@ -225,6 +225,7 @@ async function addHandlerInternal(
     examples: existingConfig.examples,
     auth: existingConfig.auth,
     payments: existingConfig.payments,
+    theme: existingConfig.theme,
     git: false,
     packageManager: input.packageManager || existingConfig.packageManager,
     install: input.install ?? false,
@@ -242,7 +243,12 @@ async function addHandlerInternal(
   const vfs = new VirtualFileSystem();
 
   // Pre-load existing package.json files into VFS so processAddonsDeps can modify them
-  const packageJsonPaths = ["package.json", "apps/web/package.json"];
+  const packageJsonPaths = [
+    "package.json",
+    "apps/web/package.json",
+    "apps/server/package.json",
+    "apps/native/package.json",
+  ];
   for (const pkgPath of packageJsonPaths) {
     const fullPath = path.join(projectDir, pkgPath);
     if (await fs.pathExists(fullPath)) {

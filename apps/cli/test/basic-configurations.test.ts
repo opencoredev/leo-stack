@@ -1,4 +1,6 @@
 import { describe, expect, it } from "bun:test";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 
 import { expectError, expectSuccess, PACKAGE_MANAGERS, runTRPCTest } from "./test-utils";
 
@@ -35,6 +37,36 @@ describe("Basic Configurations", () => {
 
       expectSuccess(result);
       expect(result.result?.projectConfig.projectName).toBe("explicit-defaults");
+    });
+
+    it("should apply opinionated portless and theme defaults", async () => {
+      const result = await runTRPCTest({
+        projectName: "opinionated-defaults",
+        yes: true,
+        install: false,
+      });
+
+      expectSuccess(result);
+      expect(result.result?.projectConfig.addons).toContain("portless");
+      expect(result.result?.projectConfig.theme).toBe("modern-minimal");
+
+      const projectDir = result.projectDir as string;
+      const rootPkg = JSON.parse(await readFile(join(projectDir, "package.json"), "utf-8"));
+      const webPkg = JSON.parse(await readFile(join(projectDir, "apps/web/package.json"), "utf-8"));
+      const serverPkg = JSON.parse(
+        await readFile(join(projectDir, "apps/server/package.json"), "utf-8"),
+      );
+      const css = await readFile(join(projectDir, "packages/ui/src/styles/globals.css"), "utf-8");
+
+      expect(rootPkg.devDependencies.portless).toBe("^0.11.0");
+      expect(webPkg.scripts.dev).toBe("portless");
+      expect(webPkg.scripts["dev:app"]).toBe("vite dev");
+      expect(webPkg.portless).toEqual({ name: "opinionated-defaults", script: "dev:app" });
+      expect(serverPkg.scripts.dev).toBe("portless");
+      expect(serverPkg.scripts["dev:app"]).toBe("bun run --hot src/index.ts");
+      expect(serverPkg.portless).toEqual({ name: "api.opinionated-defaults", script: "dev:app" });
+      expect(css).toContain("--background: #ffffff;");
+      expect(css).toContain("--primary: #3b82f6;");
     });
 
     it("should create Next.js fullstack project with self backend", async () => {

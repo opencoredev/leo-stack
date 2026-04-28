@@ -15,6 +15,10 @@ function getAddonDisplay(addon: Addons): { label: string; hint: string } {
   let hint: string;
 
   switch (addon) {
+    case "portless":
+      label = "Portless";
+      hint = "Stable named localhost URLs for dev servers";
+      break;
     case "turborepo":
       label = "Turborepo";
       hint = "High-performance build system";
@@ -88,7 +92,7 @@ function getAddonDisplay(addon: Addons): { label: string; hint: string } {
 }
 
 const ADDON_GROUPS = {
-  "Monorepo & Tasks": ["turborepo", "nx"],
+  "Monorepo & Tasks": ["turborepo", "nx", "portless"],
   "Code Quality": ["biome", "oxlint", "ultracite", "husky", "lefthook"],
   Documentation: ["starlight", "fumadocs"],
   "Platform Extensions": ["pwa", "tauri", "electrobun", "opentui", "wxt"],

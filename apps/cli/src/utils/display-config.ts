@@ -50,6 +50,10 @@ export function displayConfig(config: Partial<ProjectConfig>) {
     configDisplay.push(`${pc.blue("Addons:")} ${addonsText}`);
   }
 
+  if (config.theme !== undefined) {
+    configDisplay.push(`${pc.blue("Theme:")} ${String(config.theme)}`);
+  }
+
   if (config.examples !== undefined) {
     const examples = Array.isArray(config.examples) ? config.examples : [config.examples];
     const examplesText =

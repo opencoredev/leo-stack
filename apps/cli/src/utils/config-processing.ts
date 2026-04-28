@@ -15,6 +15,7 @@ import type {
   ProjectConfig,
   Runtime,
   ServerDeploy,
+  Theme,
   WebDeploy,
 } from "../types";
 import { ValidationError } from "./errors";
@@ -96,6 +97,10 @@ export function processFlags(options: CLIInput, projectName?: string) {
 
   if (options.serverDeploy) {
     config.serverDeploy = options.serverDeploy as ServerDeploy;
+  }
+
+  if (options.theme) {
+    config.theme = options.theme as Theme;
   }
 
   const derivedName = deriveProjectName(projectName, options.projectDirectory);

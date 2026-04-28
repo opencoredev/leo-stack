@@ -16,6 +16,7 @@ import {
   WebDeploySchema,
   ServerDeploySchema,
   DirectoryConflictSchema,
+  ThemeSchema,
   TemplateSchema,
   AddonOptionsSchema,
   DbSetupOptionsSchema,
@@ -91,6 +92,10 @@ export function getTemplateJsonSchema() {
   return z.toJSONSchema(TemplateSchema);
 }
 
+export function getThemeJsonSchema() {
+  return z.toJSONSchema(ThemeSchema);
+}
+
 export function getAddonOptionsJsonSchema() {
   return z.toJSONSchema(AddonOptionsSchema);
 }
@@ -138,6 +143,7 @@ export function getAllJsonSchemas() {
     serverDeploy: getServerDeployJsonSchema(),
     directoryConflict: getDirectoryConflictJsonSchema(),
     template: getTemplateJsonSchema(),
+    theme: getThemeJsonSchema(),
     addonOptions: getAddonOptionsJsonSchema(),
     dbSetupOptions: getDbSetupOptionsJsonSchema(),
     createInput: getCreateInputJsonSchema(),

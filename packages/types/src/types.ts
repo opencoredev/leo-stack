@@ -16,6 +16,7 @@ import type {
   WebDeploySchema,
   ServerDeploySchema,
   DirectoryConflictSchema,
+  ThemeSchema,
   TemplateSchema,
   AddonOptionsSchema,
   DbSetupOptionsSchema,
@@ -44,6 +45,7 @@ export type Payments = z.infer<typeof PaymentsSchema>;
 export type WebDeploy = z.infer<typeof WebDeploySchema>;
 export type ServerDeploy = z.infer<typeof ServerDeploySchema>;
 export type DirectoryConflict = z.infer<typeof DirectoryConflictSchema>;
+export type Theme = z.infer<typeof ThemeSchema>;
 export type Template = z.infer<typeof TemplateSchema>;
 export type AddonOptions = z.infer<typeof AddonOptionsSchema>;
 export type DbSetupOptions = z.infer<typeof DbSetupOptionsSchema>;

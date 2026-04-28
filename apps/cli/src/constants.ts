@@ -23,7 +23,8 @@ export const DEFAULT_CONFIG_BASE = {
   orm: "drizzle",
   auth: "better-auth",
   payments: "none",
-  addons: ["turborepo"],
+  addons: ["turborepo", "portless"],
+  theme: "modern-minimal",
   examples: [],
   git: true,
   install: true,
@@ -51,6 +52,7 @@ export const DEFAULT_CONFIG = getDefaultConfig();
 export { desktopWebFrontends };
 
 export const ADDON_COMPATIBILITY = {
+  portless: [],
   pwa: ["tanstack-router", "react-router", "solid", "next"],
   tauri: desktopWebFrontends,
   electrobun: desktopWebFrontends,

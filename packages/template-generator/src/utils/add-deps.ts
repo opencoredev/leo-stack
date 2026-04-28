@@ -94,6 +94,7 @@ export const dependencyVersionMap = {
 
   turbo: "^2.8.12",
   nx: "^21.5.2",
+  portless: "^0.11.0",
 
   ai: "^6.0.3",
   "@ai-sdk/google": "^3.0.1",

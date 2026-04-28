@@ -19,6 +19,7 @@ import { processPaymentsDeps } from "./payments-deps";
 import { processPwaPlugins } from "./pwa-plugins";
 import { processReadme } from "./readme-generator";
 import { processRuntimeDeps } from "./runtime-deps";
+import { processTheme } from "./theme";
 import { processTurboConfig } from "./turbo-generator";
 import { processWorkspaceDeps } from "./workspace-deps";
 
@@ -60,5 +61,6 @@ export {
   processAuthPlugins,
   processAlchemyPlugins,
   processPwaPlugins,
+  processTheme,
   processEnvVariables,
 };
