@@ -6,17 +6,20 @@ An opinionated Better-T-Stack CLI fork with Portless local URLs and built-in twe
 
 ## Quick Start
 
-Run without installing globally:
+Recommended install:
 
 ```bash
-# Using bun (recommended)
-bun create better-t-stack@latest
+npm config set @opencoredev:registry https://npm.pkg.github.com
+npm install -g @opencoredev/leo-stack
+leo-stack create my-app
+```
 
-# Using pnpm
-pnpm create better-t-stack@latest
+Installed copies check for new GitHub Packages releases and ask before updating.
 
-# Using npm
-npx create-better-t-stack@latest
+One-time command after the scope registry is configured:
+
+```bash
+npx @opencoredev/leo-stack@latest create my-app
 ```
 
 Follow the prompts to configure your project or use the `--yes` flag for defaults.
@@ -42,7 +45,7 @@ Follow the prompts to configure your project or use the `--yes` flag for default
 ## Usage
 
 ```bash
-Usage: create-better-t-stack [project-directory] [options]
+Usage: leo-stack create [project-directory] [options]
 
 Options:
   -V, --version                   Output the version number

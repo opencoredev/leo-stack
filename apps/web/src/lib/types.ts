@@ -12,6 +12,7 @@ export type TechCategory =
   | "serverDeploy"
   | "auth"
   | "payments"
+  | "theme"
   | "packageManager"
   | "addons"
   | "examples"

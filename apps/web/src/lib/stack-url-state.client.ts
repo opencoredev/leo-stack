@@ -32,6 +32,9 @@ export const stackParsers = {
   payments: parseAsStringEnum<StackState["payments"]>(getValidIds("payments")).withDefault(
     DEFAULT_STACK.payments,
   ),
+  theme: parseAsStringEnum<StackState["theme"]>(getValidIds("theme")).withDefault(
+    DEFAULT_STACK.theme,
+  ),
   packageManager: parseAsStringEnum<StackState["packageManager"]>(
     getValidIds("packageManager"),
   ).withDefault(DEFAULT_STACK.packageManager),
@@ -76,6 +79,7 @@ export function useStackState() {
     dbSetup: queryState.dbSetup,
     auth: queryState.auth,
     payments: queryState.payments,
+    theme: queryState.theme,
     packageManager: queryState.packageManager,
     addons: queryState.addons,
     examples: queryState.examples,

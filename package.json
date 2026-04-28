@@ -36,6 +36,8 @@
     "check": "oxfmt . && oxlint .",
     "prepare": "lefthook install",
     "release": "bun run scripts/release.ts",
+    "publish:github": "bun run scripts/publish-github-package.ts",
+    "publish:github:dry-run": "bun run scripts/publish-github-package.ts --dry-run",
     "bump": "bun run scripts/bump-version.ts",
     "canary": "bun run scripts/canary-release.ts",
     "cleanup-previews": "bun run scripts/cleanup-previews.ts",

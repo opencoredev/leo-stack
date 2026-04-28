@@ -4,6 +4,8 @@ import type { Metadata } from "next";
 
 import { AnalyticsClient } from "./analytics-client";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Analytics - Better-T-Stack",
   description: "Convex-backed project creation analytics for Better-T-Stack.",

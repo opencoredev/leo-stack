@@ -16,6 +16,7 @@ export const stackUrlKeys: UrlKeys<
   dbSetup: "dbs",
   auth: "au",
   payments: "pay",
+  theme: "th",
   packageManager: "pm",
   addons: "add",
   examples: "ex",

@@ -1,3 +1,5 @@
+import { THEME_IDS } from "@better-t-stack/types";
+
 import type { TechCategory } from "./types";
 
 export const ICON_BASE_URL = "https://r2.better-t-stack.dev/icons";
@@ -489,7 +491,26 @@ export const TECH_OPTIONS: Record<
       default: true,
     },
   ],
+  theme: THEME_IDS.map((id) => ({
+    id,
+    name: id
+      .split("-")
+      .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+      .join(" "),
+    description: "Built-in tweakcn theme preset",
+    icon: "",
+    color: "from-sky-500 to-cyan-700",
+    default: id === "modern-minimal",
+  })),
   addons: [
+    {
+      id: "portless",
+      name: "Portless",
+      description: "Stable named .localhost URLs for local development",
+      icon: "",
+      color: "from-cyan-500 to-blue-700",
+      default: true,
+    },
     {
       id: "pwa",
       name: "PWA (Progressive Web App)",
@@ -690,8 +711,9 @@ export const PRESET_TEMPLATES = [
       dbSetup: "mongodb-atlas",
       auth: "better-auth",
       payments: "none",
+      theme: "modern-minimal",
       packageManager: "bun",
-      addons: ["turborepo"],
+      addons: ["turborepo", "portless"],
       examples: ["todo"],
       git: "true",
       install: "true",
@@ -716,8 +738,9 @@ export const PRESET_TEMPLATES = [
       dbSetup: "none",
       auth: "better-auth",
       payments: "none",
+      theme: "modern-minimal",
       packageManager: "bun",
-      addons: ["turborepo"],
+      addons: ["turborepo", "portless"],
       examples: ["todo"],
       git: "true",
       install: "true",
@@ -742,8 +765,9 @@ export const PRESET_TEMPLATES = [
       dbSetup: "none",
       auth: "better-auth",
       payments: "none",
+      theme: "modern-minimal",
       packageManager: "bun",
-      addons: ["biome", "turborepo"],
+      addons: ["biome", "turborepo", "portless"],
       examples: ["none"],
       git: "true",
       install: "true",
@@ -768,6 +792,7 @@ export const PRESET_TEMPLATES = [
       dbSetup: "none",
       auth: "none",
       payments: "none",
+      theme: "modern-minimal",
       packageManager: "bun",
       addons: ["none"],
       examples: ["none"],
@@ -792,6 +817,7 @@ export type StackState = {
   dbSetup: string;
   auth: string;
   payments: string;
+  theme: string;
   packageManager: string;
   addons: string[];
   examples: string[];
@@ -814,8 +840,9 @@ export const DEFAULT_STACK: StackState = {
   dbSetup: "none",
   auth: "better-auth",
   payments: "none",
+  theme: "modern-minimal",
   packageManager: "bun",
-  addons: ["turborepo"],
+  addons: ["turborepo", "portless"],
   examples: ["none"],
   git: "true",
   install: "true",

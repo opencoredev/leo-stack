@@ -31,6 +31,8 @@ export const metadata: Metadata = {
 };
 
 export default async function Showcase() {
-  const showcaseProjects = await fetchQuery(api.showcase.getShowcaseProjects);
+  const showcaseProjects = process.env.NEXT_PUBLIC_CONVEX_URL
+    ? await fetchQuery(api.showcase.getShowcaseProjects)
+    : [];
   return <ShowcasePage showcaseProjects={showcaseProjects} />;
 }

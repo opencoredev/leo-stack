@@ -1,13 +1,13 @@
 ---
 title: Quick Start
-description: Create your first Better-T-Stack project in minutes
+description: Create your first Leo Stack project in minutes
 ---
 
 ## Philosophy
 
-- Roll your own stack: pick only what you need, nothing extra.
-- Minimal templates: bare-bones scaffolds with zero bloat.
-- Latest dependencies: always current and stable by default.
+- Opinionated defaults: Portless local URLs, Turborepo, Better Auth, Drizzle, and a built-in theme by default.
+- Install-first workflow: use `leo-stack create` locally and get prompted when a newer CLI is available.
+- One-time runs are still supported after configuring the GitHub Packages scope registry.
 - Free and open source: forever.
 
 ## Get Started
@@ -18,18 +18,38 @@ description: Create your first Better-T-Stack project in minutes
 - **Git** (optional) - [Download from git-scm.com](https://git-scm.com/) - if you want to initialize a git repository
 - **Bun** (optional) - [Download from bun.com](https://bun.com/) - if you want to use Bun as your package manager
 
-### CLI (prompts)
+### CLI (recommended)
 
-```npm
-npm create better-t-stack@latest
+Configure GitHub Packages for the `@opencoredev` scope once:
+
+```bash
+npm config set @opencoredev:registry https://npm.pkg.github.com
 ```
 
-Follow the interactive prompts to choose your frontend, backend, database, ORM, API layer, and addons.
+Install the CLI globally:
+
+```bash
+npm install -g @opencoredev/leo-stack
+```
+
+Create a project:
+
+```bash
+leo-stack create my-app
+```
+
+Installed copies check for newer GitHub Packages releases and ask before updating.
+
+One-time usage is available after the scope registry is configured:
+
+```bash
+npx @opencoredev/leo-stack@latest create my-app
+```
 
 Skip prompts and use the default stack:
 
-```npm
-npm create better-t-stack@latest --yes
+```bash
+leo-stack create my-app --yes
 ```
 
 ### Stack Builder (UI)
@@ -37,28 +57,28 @@ npm create better-t-stack@latest --yes
 - Visit [/new](/new) to pick your stack and copy the generated command
 - Or open it via:
 
-```npm
-npm create better-t-stack@latest builder
+```bash
+leo-stack builder
 ```
 
 ## Common Setups
 
 ### Default Stack
 
-```npm
-npm create better-t-stack@latest my-webapp \
+```bash
+leo-stack create my-webapp \
   --frontend tanstack-router \
   --backend hono \
   --database sqlite \
   --orm drizzle \
   --auth better-auth \
-  --addons turborepo
+  --addons turborepo portless
 ```
 
 ### Convex + React + Clerk
 
-```npm
-npm create better-t-stack@latest my-api \
+```bash
+leo-stack create my-api \
   --frontend tanstack-router \
   --backend convex \
   --auth clerk
@@ -66,8 +86,8 @@ npm create better-t-stack@latest my-api \
 
 ### Mobile App (Expo)
 
-```npm
-npm create better-t-stack@latest my-native \
+```bash
+leo-stack create my-native \
   --frontend native-uniwind \
   --backend hono \
   --database sqlite \
@@ -77,8 +97,8 @@ npm create better-t-stack@latest my-native \
 
 ### Empty Monorepo
 
-```npm
-npm create better-t-stack@latest my-workspace \
+```bash
+leo-stack create my-workspace \
   --frontend none \
   --backend none
 ```
@@ -95,7 +115,8 @@ See the full list in the [CLI Reference](/docs/cli). Key flags:
 - `--api`: trpc, orpc, none
 - `--auth`: better-auth, clerk, none
 - `--payments`: polar, none
-- `--addons`: turborepo, nx, pwa, tauri, electrobun, biome, lefthook, husky, starlight, fumadocs, ultracite, oxlint, mcp, opentui, wxt, skills, none
+- `--addons`: portless, turborepo, nx, pwa, tauri, electrobun, biome, lefthook, husky, starlight, fumadocs, ultracite, oxlint, mcp, opentui, wxt, skills, none
+- `--theme`: modern-minimal, catppuccin, vercel, supabase, and the other built-in tweakcn presets
 - `--examples`: todo, ai, none
 
 ## Next Steps

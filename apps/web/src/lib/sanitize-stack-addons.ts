@@ -4,6 +4,7 @@ const validWebFrontendIds = new Set(TECH_OPTIONS.webFrontend.map((option) => opt
 const validNativeFrontendIds = new Set(TECH_OPTIONS.nativeFrontend.map((option) => option.id));
 const validAddonIds = new Set(["none", ...TECH_OPTIONS.addons.map((option) => option.id)]);
 const validExampleIds = new Set(["none", ...TECH_OPTIONS.examples.map((option) => option.id)]);
+const validThemeIds = new Set(TECH_OPTIONS.theme.map((option) => option.id));
 
 function sanitizeSingleSelection(
   values: readonly string[] | null | undefined,
@@ -87,6 +88,7 @@ export function sanitizeStackState(stack: StackState): StackState {
     nativeFrontend: sanitizeNativeFrontends(stack.nativeFrontend),
     addons: sanitizeAddons(stack.addons),
     examples: sanitizeExamples(stack.examples),
+    theme: validThemeIds.has(stack.theme) ? stack.theme : DEFAULT_STACK.theme,
   };
 }
 

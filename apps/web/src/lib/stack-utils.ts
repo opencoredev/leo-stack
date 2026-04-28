@@ -88,9 +88,9 @@ export function getDesktopBuildNote(stack: Pick<StackState, "addons" | "webFront
 
 export function generateStackCommand(stack: StackState) {
   const packageManagerCommands = {
-    npm: "npx create-better-t-stack@latest",
-    pnpm: "pnpm create better-t-stack@latest",
-    default: "bun create better-t-stack@latest",
+    npm: "leo-stack create",
+    pnpm: "leo-stack create",
+    default: "leo-stack create",
   };
 
   const base =
@@ -132,6 +132,7 @@ export function generateStackCommand(stack: StackState) {
     `--api ${stack.api}`,
     `--auth ${stack.auth}`,
     `--payments ${stack.payments}`,
+    `--theme ${stack.theme}`,
     `--database ${stack.database}`,
     `--orm ${stack.orm}`,
     `--db-setup ${stack.dbSetup}`,
@@ -152,6 +153,7 @@ export function generateStackCommand(stack: StackState) {
                 "biome",
                 "lefthook",
                 "husky",
+                "portless",
                 "turborepo",
                 "nx",
                 "ultracite",

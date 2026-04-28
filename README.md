@@ -18,15 +18,20 @@ An opinionated Better-T-Stack fork for scaffolding type-safe TypeScript apps wit
 
 ## Quick Start
 
+Recommended install:
+
 ```bash
-# Using bun (recommended)
-bun create better-t-stack@latest
+npm config set @opencoredev:registry https://npm.pkg.github.com
+npm install -g @opencoredev/leo-stack
+leo-stack create my-app
+```
 
-# Using pnpm
-pnpm create better-t-stack@latest
+When installed globally, `leo-stack` checks GitHub Packages for newer releases and asks before updating itself.
 
-# Using npm
-npx create-better-t-stack@latest
+One-time command after the scope registry is configured:
+
+```bash
+npx @opencoredev/leo-stack@latest create my-app
 ```
 
 ## Features
@@ -71,6 +76,9 @@ bun dev:cli
 
 # Start website development
 bun dev:web
+
+# Publish the Leo Stack CLI to GitHub Packages
+bun run publish:github
 ```
 
 ## Want to contribute?

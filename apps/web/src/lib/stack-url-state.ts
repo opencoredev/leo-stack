@@ -45,6 +45,9 @@ const serverStackParsers = {
   payments: parseAsStringEnumServer<StackState["payments"]>(getValidIds("payments")).withDefault(
     DEFAULT_STACK.payments,
   ),
+  theme: parseAsStringEnumServer<StackState["theme"]>(getValidIds("theme")).withDefault(
+    DEFAULT_STACK.theme,
+  ),
   packageManager: parseAsStringEnumServer<StackState["packageManager"]>(
     getValidIds("packageManager"),
   ).withDefault(DEFAULT_STACK.packageManager),

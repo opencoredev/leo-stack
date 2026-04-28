@@ -273,7 +273,7 @@ export const router = t.router({
 export function createBtsCli(): ReturnType<typeof createCli> {
   return createCli({
     router,
-    name: "create-better-t-stack",
+    name: "leo-stack",
     version: getLatestCLIVersion(),
   });
 }

@@ -18,9 +18,9 @@ export default function CommandSection() {
   const [selectedPM, setSelectedPM] = useState<"npm" | "pnpm" | "bun">("bun");
 
   const commands = {
-    npm: "npx create-better-t-stack@latest",
-    pnpm: "pnpm create better-t-stack@latest",
-    bun: "bun create better-t-stack@latest",
+    npm: "npm config set @opencoredev:registry https://npm.pkg.github.com && npm install -g @opencoredev/leo-stack && leo-stack create",
+    pnpm: "npm config set @opencoredev:registry https://npm.pkg.github.com && pnpm add -g @opencoredev/leo-stack && leo-stack create",
+    bun: "npm config set @opencoredev:registry https://npm.pkg.github.com && bun add -g @opencoredev/leo-stack && leo-stack create",
   };
 
   const copyCommand = (command: string, packageManager: string) => {

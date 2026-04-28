@@ -14,8 +14,12 @@ import Testimonials from "./_components/testimonials";
 
 export default async function HomePage() {
   const sponsorsData = await fetchSponsors();
-  const fetchedTweets = await fetchQuery(api.testimonials.getTweets);
-  const fetchedVideos = await fetchQuery(api.testimonials.getVideos);
+  const [fetchedTweets, fetchedVideos] = process.env.NEXT_PUBLIC_CONVEX_URL
+    ? await Promise.all([
+        fetchQuery(api.testimonials.getTweets),
+        fetchQuery(api.testimonials.getVideos),
+      ])
+    : [[], []];
   const videos = fetchedVideos.map((v) => ({
     embedId: v.embedId,
     title: v.title,
