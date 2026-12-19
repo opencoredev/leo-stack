@@ -15,14 +15,14 @@ function formatMultiFlag(flag: string, values: string[]): string {
 
 function getBaseCommand(packageManager: ProjectConfig["packageManager"]): string {
   if (packageManager === "bun") {
-    return "bun create better-t-stack@latest";
+    return "bunx @opencoredev/leo-stack@latest create";
   }
 
   if (packageManager === "pnpm") {
-    return "pnpm create better-t-stack@latest";
+    return "pnpm dlx @opencoredev/leo-stack@latest create";
   }
 
-  return "npx create-better-t-stack@latest";
+  return "npx @opencoredev/leo-stack@latest create";
 }
 
 export function generateReproducibleCommand(config: ProjectConfig): string {
