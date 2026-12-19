@@ -13,21 +13,7 @@ function formatMultiFlag(flag: string, values: string[]): string {
   return `${flag} ${values.join(" ")}`;
 }
 
-function getBaseCommand(packageManager: ProjectConfig["packageManager"]): string {
-  if (packageManager === "bun") {
-    return "bunx @opencoredev/leo-stack@latest create";
-  }
-
-  if (packageManager === "pnpm") {
-    return "pnpm dlx @opencoredev/leo-stack@latest create";
-  }
-
-  return "npx @opencoredev/leo-stack@latest create";
-}
-
 export function generateReproducibleCommand(config: ProjectConfig): string {
-  const baseCommand = getBaseCommand(config.packageManager);
-
   const flags: string[] = [];
   const frontend = normalizeMultiValues(config.frontend);
   const addons = normalizeMultiValues(config.addons);
@@ -59,5 +45,5 @@ export function generateReproducibleCommand(config: ProjectConfig): string {
 
   const projectPathArg = config.relativePath ? ` ${config.relativePath}` : "";
 
-  return `${baseCommand}${projectPathArg} ${flags.join(" ")}`;
+  return `leo-stack create${projectPathArg} ${flags.join(" ")}`;
 }

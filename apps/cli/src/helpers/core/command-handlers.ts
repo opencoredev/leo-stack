@@ -388,7 +388,9 @@ async function createProjectHandlerInternal(
 
     if (!isSilent()) {
       log.success(
-        pc.blue(`You can reproduce this setup with the following command:\n${reproducibleCommand}`),
+        pc.blue(
+          `With @opencoredev/leo-stack installed globally from GitHub Packages, run:\n${reproducibleCommand}`,
+        ),
       );
     }
 

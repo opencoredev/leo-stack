@@ -27,7 +27,7 @@ for (const packageManager of ["bun", "pnpm", "npm"] as const) {
       packageManager,
     });
 
-    expect(command).toContain("@opencoredev/leo-stack@latest create demo ");
+    expect(command.startsWith("leo-stack create demo ")).toBe(true);
     expect(command).toContain(`--package-manager ${packageManager}`);
     expect(command).toContain("--theme violet-bloom");
     expect(command).toContain("--addons turborepo portless");
