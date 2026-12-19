@@ -93,8 +93,12 @@ async function installAndRun(
     version: "0.0.0",
     dependencies: { "create-better-t-stack": `file:${tarballs["create-better-t-stack"]}` },
   };
-  if (pm === "pnpm") fixture.pnpm = { overrides };
-  else fixture.overrides = overrides;
+  if (pm === "pnpm") {
+    // pnpm 11 ignores package.json#pnpm.overrides and would test registry packages.
+    writeFileSync(join(dir, "pnpm-workspace.yaml"), JSON.stringify({ overrides }, null, 2));
+  } else {
+    fixture.overrides = overrides;
+  }
 
   writeFileSync(join(dir, "package.json"), JSON.stringify(fixture, null, 2));
 

@@ -59,6 +59,7 @@ export function writeBtsConfigToVfs(
 // Showcase: https://www.better-t-stack.dev/showcase
 // Sponsor: https://github.com/sponsors/AmanVarshney01
 //
+// To use reproducibleCommand, install @opencoredev/leo-stack globally from GitHub Packages.
 // Add new addons with: ${addCommand}
 // This file is safe to delete
 
